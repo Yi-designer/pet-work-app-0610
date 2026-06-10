@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F4FC" />
+    <title>上班陪伴</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="上班陪伴 App 原型">
+      <section class="screen active" id="countdown-screen" data-screen="countdown">
+        <header class="topbar">
+          <div>
+            <h1 id="hero-title">和小猫一起赚钱</h1>
+          </div>
+        </header>
+
+        <section class="countdown-hero" aria-live="polite">
+          <div class="timer-card">
+            <span class="status-pill" id="work-status">正在计算</span>
+            <strong id="countdown">--:--:--</strong>
+            <p id="earnings-line">今天已经赚到 ¥0.00</p>
+          </div>
+
+          <div class="mascot-wrap">
+            <div class="home-cat" aria-label="陪你上班的小猫">
+              <img id="home-pet-image" src="./assets/cat-cutout.png" alt="写实风格的陪班猫猫" />
+              <span id="home-pet-emoji" class="home-pet-emoji" aria-hidden="true"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-panel" aria-label="上班设置">
+          <label>
+            <span data-i18n="label.startTime">上班</span>
+            <input id="start-time" type="time" />
+          </label>
+          <label>
+            <span data-i18n="label.endTime">下班</span>
+            <input id="end-time" type="time" />
+          </label>
+          <label>
+            <span data-i18n="label.hourlyRate">时薪</span>
+            <input id="hourly-rate" type="number" min="0" step="1" inputmode="decimal" />
+          </label>
+        </section>
+
+        <section class="home-goal-line" aria-label="小目标进度">
+          <div class="progress-top">
+            <span id="home-goal-progress-label">小目标进度</span>
+            <strong id="home-goal-progress-text">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="home-goal-progress"></div>
+          </div>
+        </section>
+
+        <section class="home-reminder" aria-label="提醒事项">
+          <label>
+            <span data-i18n="label.reminderTime">提醒时间</span>
+            <input id="event-time" type="time" />
+          </label>
+          <label>
+            <span data-i18n="label.reminderContent">提醒内容</span>
+            <input id="event-name" type="text" maxlength="16" />
+          </label>
+          <button class="small-button" id="save-event" type="button" data-i18n="button.save">保存</button>
+        </section>
+      </section>
+
+      <section class="screen" id="camera-screen" data-screen="camera">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" data-i18n="camera.eyebrow">家里在线</p>
+            <h1 data-i18n="camera.title">看看毛孩子在干嘛</h1>
+          </div>
+          <button class="icon-button" id="camera-toggle" type="button" aria-label="连接摄像头">
+            <span aria-hidden="true">◎</span>
+          </button>
+        </header>
+
+        <section class="camera-view" id="camera-view">
+          <div class="live-dot"></div>
+          <video id="camera-video" playsinline muted></video>
+          <div class="room-scene">
+            <div class="window"></div>
+            <div class="sofa"></div>
+            <div class="sleeping-pet" id="camera-pet"></div>
+          </div>
+          <p id="camera-state" data-i18n="camera.stateOff">未连接摄像头</p>
+        </section>
+
+        <section class="camera-controls" aria-label="摄像头操作">
+          <button class="primary-button" id="open-camera" type="button" data-i18n="button.openCamera">打开摄像头</button>
+          <button class="secondary-button" id="close-camera" type="button" data-i18n="button.closeCamera">关闭摄像头</button>
+          <button class="small-button" id="capture-photo" type="button" data-i18n="button.capture">拍照</button>
+        </section>
+
+        <section class="photo-preview-card" id="photo-preview-card" hidden>
+          <div class="panel-heading">
+            <span data-i18n="camera.photoEyebrow">本地预览</span>
+            <strong data-i18n="camera.photoTitle">刚刚拍到的画面</strong>
+          </div>
+          <canvas id="camera-canvas" hidden></canvas>
+          <img id="photo-preview" alt="拍照预览" />
+        </section>
+
+        <section class="connect-panel">
+          <label>
+            <span data-i18n="label.cameraUrl">摄像头地址</span>
+            <input id="camera-url" type="url" placeholder="rtsp:// 或 https:// 家庭摄像头地址" data-i18n-placeholder="placeholder.cameraUrl" />
+          </label>
+          <button class="secondary-button" id="connect-button" type="button" data-i18n="button.connectPreview">连接预览</button>
+        </section>
+
+        <div class="quick-actions" aria-label="摄像头快捷操作">
+          <button type="button" data-i18n="button.screenshot">截图</button>
+          <button type="button" data-i18n="button.talk">对讲</button>
+          <button type="button" data-i18n="button.feed">投喂</button>
+        </div>
+      </section>
+
+      <section class="screen" id="profile-screen" data-screen="profile">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" data-i18n="profile.eyebrow">个人页面</p>
+            <h1 data-i18n="profile.title">陪班收入账本</h1>
+          </div>
+          <div class="header-actions">
+            <button class="glass-button" id="toggle-effects" type="button">停止赚钱</button>
+            <button class="icon-button" id="reset-stats" type="button" aria-label="重置统计">
+              <span aria-hidden="true">↺</span>
+            </button>
+            <button class="language-toggle" id="language-toggle" type="button" aria-label="切换语言">中 / EN</button>
+          </div>
+        </header>
+
+        <section class="profile-card">
+          <div class="avatar" id="profile-avatar">猫</div>
+          <div>
+            <h2 id="profile-name">我的宠物</h2>
+            <p id="profile-copy">选择一个陪你上班的小伙伴。</p>
+          </div>
+        </section>
+
+        <section class="custom-panel" aria-label="我的宠物">
+          <div class="panel-heading">
+            <span data-i18n="profile.myPets">我的宠物</span>
+            <strong data-i18n="profile.petLibrary">宠物库</strong>
+          </div>
+          <div class="pet-grid" id="pet-grid"></div>
+        </section>
+
+        <section class="stats-grid" aria-label="收入统计">
+          <article>
+            <span data-i18n="stats.today">今日收入</span>
+            <strong id="today-earned">¥0.00</strong>
+          </article>
+          <article>
+            <span data-i18n="stats.total">累计收入</span>
+            <strong id="total-earned">¥0.00</strong>
+          </article>
+          <article>
+            <span data-i18n="stats.goal">小目标</span>
+            <strong id="goal-earned">0%</strong>
+          </article>
+          <article>
+            <span data-i18n="stats.days">陪伴天数</span>
+            <strong id="work-days">1 天</strong>
+          </article>
+          <article>
+            <span data-i18n="stats.points">积分</span>
+            <strong id="points-earned">0</strong>
+          </article>
+        </section>
+
+        <section class="goal-panel" aria-label="小目标">
+          <label>
+            <span data-i18n="label.goalName">想要的东西</span>
+            <input id="goal-name" type="text" maxlength="18" />
+          </label>
+          <label>
+            <span data-i18n="label.goalPrice">小目标价格</span>
+            <input id="goal-price" type="number" min="1" step="1" inputmode="decimal" />
+          </label>
+          <div class="progress-wrap">
+            <div class="progress-top">
+              <span id="goal-progress-label">小目标进度</span>
+              <strong id="goal-progress-text">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="goal-progress"></div>
+            </div>
+          </div>
+        </section>
+
+        <p class="event-status" id="event-status">到了时间会提醒你；如果小目标完成，可获得积分</p>
+      </section>
+
+      <nav class="tabbar" aria-label="主导航">
+        <button class="tab active" type="button" data-target="countdown">
+          <span aria-hidden="true">⌛</span>
+          <em data-i18n="nav.home">首页</em>
+        </button>
+        <button class="tab" type="button" data-target="camera">
+          <span aria-hidden="true">◉</span>
+          <em data-i18n="nav.camera">摄像头</em>
+        </button>
+        <button class="tab" type="button" data-target="profile">
+          <span aria-hidden="true">☻</span>
+          <em data-i18n="nav.profile">我的</em>
+        </button>
+      </nav>
+    </main>
+    <div id="coin-layer" aria-hidden="true"></div>
+    <div class="reminder-toast" id="reminder-toast" role="status" aria-live="polite"></div>
+    <input id="pet-upload" type="file" accept="image/*" hidden />
+    <div class="modal-backdrop" id="pet-modal" hidden>
+      <section class="pet-modal-card" role="dialog" aria-modal="true" aria-labelledby="pet-modal-title">
+        <h2 id="pet-modal-title" data-i18n="modal.addPetTitle">添加我的宠物</h2>
+        <img id="pet-preview" alt="上传的宠物预览" />
+        <p class="cutout-note" data-i18n="modal.cutoutNote">已自动抠出宠物外形，确认后会保存到我的宠物。</p>
+        <label>
+          <span data-i18n="modal.petName">宠物名字（可选）</span>
+          <input id="pet-upload-name" type="text" maxlength="12" placeholder="不填就显示宠物" data-i18n-placeholder="placeholder.petName" />
+        </label>
+        <div class="modal-actions">
+          <button class="glass-button" id="cancel-pet-upload" type="button" data-i18n="button.cancel">取消</button>
+          <button class="small-button" id="confirm-pet-upload" type="button" data-i18n="button.confirmAdd">确认添加</button>
+        </div>
+      </section>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
