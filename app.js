@@ -746,7 +746,7 @@ function burstCoins(count = 7, force = false, mode = "fountain") {
     coinParticles.push({
       el: coin,
       x: rect.width * nozzle,
-      y: rect.height - type.radius * 0.45 - Math.random() * 24,
+      y: type.radius * 0.45 + Math.random() * 24,
       vx: plume * (1.35 + progress * 1.25) + (Math.random() - 0.5) * 0.22,
       vy: (-2.55 - Math.random() * (0.9 + progress * 0.7)) * burstBoost,
       radius: type.radius,
